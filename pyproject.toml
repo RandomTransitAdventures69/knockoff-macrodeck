@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roomdeck"
+version = "0.1.0"
+description = "RoomDeck - modular room control dashboard (PySide6)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PySide6>=6.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+roomdeck = "roomdeck.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["roomdeck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
